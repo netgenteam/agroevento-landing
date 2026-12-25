@@ -1,11 +1,31 @@
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import InteractiveFloorPlan from "@/components/InteractiveMap";
 
 // Metadata para SEO de esta página específica
-export const metadata = {
+export const metadata: Metadata = {
   title: "Plano Interactivo de Stands | Expo Agro Negocios Lácteos 2027",
   description: "Explora el plano interactivo de la Expo Agro Negocios Lácteos 2027 y reserva tu stand ideal directamente en línea.",
+  alternates: {
+    canonical: "/Map",
+  },
+  openGraph: {
+    title: "Plano Interactivo de Stands | Expo Agro Negocios Lácteos 2027",
+    description: "Explora el plano interactivo de la Expo Agro Negocios Lácteos 2027 y reserva tu stand ideal directamente en línea.",
+    url: "/Map",
+    type: "website",
+    locale: "es_VE",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Plano Interactivo – Expo Agro Negocios Lácteos 2027",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default function PlanoPage() {

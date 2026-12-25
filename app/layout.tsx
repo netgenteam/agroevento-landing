@@ -8,14 +8,14 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const lexend = Lexend({
   subsets: ["latin"],
   weight: ["300", "400", "600", "700", "800"],
-  variable: "--font-display",
+  variable: "--font-lexend",
   display: "swap",
 });
 
@@ -88,6 +88,11 @@ export const metadata: Metadata = {
     },
   },
 
+  /* ── Icons ── */
+  icons: {
+    apple: "/apple-touch-icon.png",
+  },
+
   /* ── Otros ── */
   category: "Eventos B2B",
 };
@@ -110,11 +115,12 @@ const organizationJsonLd = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    email: "contacto@aprolac.org",
+    email: "info.agronegocioslacteos@gmail.com",
+    telephone: "+58-414-8469666",
     contactType: "sales",
     availableLanguage: "es",
   },
-  sameAs: ["https://www.instagram.com/aprolacbolivar/"],
+  sameAs: ["https://www.instagram.com/agronegocioslacteos/"],
   taxID: "J-50781399-1",
 };
 
@@ -164,7 +170,6 @@ export default function RootLayout({
       className={`${inter.variable} ${lexend.variable} h-full`}
       suppressHydrationWarning
     >
-      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <head>
         {/* Prevenir errores de hidratación causados por extensiones del navegador (ej. McAfee, gestores de contraseñas) que inyectan 'fdprocessedid' */}
         <script
@@ -215,6 +220,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased" suppressHydrationWarning>
         {children}
       </body>
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
     </html>
   );
 }
