@@ -123,7 +123,48 @@ const ExpoSection = () => {
     () => false
   );
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [shouldLoadPreviewVideo, setShouldLoadPreviewVideo] = useState(false);
   const videoContainerRef = useRef<HTMLDivElement>(null);
+  const previewVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Lazy load del video de vista previa (14.9 MB) para no competir con el Hero en la carga inicial
+  useEffect(() => {
+    const container = videoContainerRef.current;
+    if (!container || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadPreviewVideo(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setShouldLoadPreviewVideo(true);
+          const video = previewVideoRef.current;
+          if (video) {
+            video.muted = true;
+            video.play().catch(() => {});
+          }
+        } else {
+          previewVideoRef.current?.pause();
+        }
+      },
+      { rootMargin: '300px 0px', threshold: 0.05 }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadPreviewVideo) return;
+    const video = previewVideoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.play().catch(() => {});
+  }, [shouldLoadPreviewVideo]);
 
   const handleCloseVideoModal = () => {
     setIsVideoModalOpen(false);
@@ -284,16 +325,29 @@ const ExpoSection = () => {
           {/* Capa 1: Gradiente Oscuro para legibilidad y elegancia visual */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20 z-10 pointer-events-none" />
 
-          {/* Capa 2: Video de fondo silenciado en loop */}
-          <video
-            src={VIDEO_SRC}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 z-0 pointer-events-none"
+          {/* Capa 2: Poster siempre disponible + video diferido al acercarse a la sección */}
+          <Image
+            src="/expo-2027-poster.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 90vw"
+            aria-hidden="true"
+            className="object-cover z-0 pointer-events-none"
           />
+          {shouldLoadPreviewVideo && (
+            <video
+              ref={previewVideoRef}
+              src={VIDEO_SRC}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/expo-2027-poster.jpg"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 z-0 pointer-events-none"
+            />
+          )}
 
           {/* Capa 3: Textos de Identidad */}
           <div className="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 md:bottom-12 md:left-12 z-20 pointer-events-none pr-[80px] sm:pr-[100px] md:pr-[120px]">
