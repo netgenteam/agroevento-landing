@@ -1,18 +1,87 @@
 'use client';
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 
 const Hero = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Garantizar mute a nivel DOM (workaround para Safari/iOS y React hydration)
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const tryPlay = () => {
+      if (video.paused) {
+        video.play().catch(() => {
+          // Algunos navegadores en ahorro de energía bloquean autoplay hasta interacción
+        });
+      }
+    };
+
+    const handlePlaying = () => setIsVideoReady(true);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") tryPlay();
+    };
+    const handleFirstInteraction = () => {
+      tryPlay();
+    };
+
+    video.addEventListener("canplay", tryPlay);
+    video.addEventListener("playing", handlePlaying);
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("touchstart", handleFirstInteraction, { once: true, passive: true });
+    window.addEventListener("pointerdown", handleFirstInteraction, { once: true, passive: true });
+
+    // Si ya tiene frames cargados antes de montar el listener
+    if (video.readyState >= 3) {
+      setIsVideoReady(true);
+    }
+    tryPlay();
+
+    return () => {
+      video.removeEventListener("canplay", tryPlay);
+      video.removeEventListener("playing", handlePlaying);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("touchstart", handleFirstInteraction);
+      window.removeEventListener("pointerdown", handleFirstInteraction);
+    };
+  }, []);
+
   return (
-    <section id="inicio" className="relative w-full h-screen min-h-160 overflow-hidden">
-      {/* Fondo de Video */}
+    <section id="inicio" className="relative w-full h-screen min-h-160 overflow-hidden bg-black">
+      {/* Poster prioritario para LCP instantáneo y fallback si autoplay está bloqueado */}
+      <Image
+        src="/hero-poster.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="object-cover z-0"
+      />
+
+      {/* Fondo de Video (WebM liviano con fallback MP4 + faststart) */}
       <video
-        src="/hero-video.mp4"
+        ref={videoRef}
         autoPlay
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
+        preload="auto"
+        poster="/hero-poster.jpg"
+        aria-hidden="true"
+        className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500 ${
+          isVideoReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <source src="/hero-video.webm" type="video/webm" />
+        <source src="/hero-video.mp4" type="video/mp4" />
+      </video>
 
       {/* Overlay Oscuro Fijo */}
       <div

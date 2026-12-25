@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 
 // 1. Tipado de datos (TypeScript)
@@ -115,10 +116,12 @@ export default function CommitmentSection() {
               className="relative group flex flex-col"
             >
               <div className="relative w-full aspect-square rounded-3xl overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500 bg-gray-100">
-                <img
+                <Image
                   src={feature.imageUrl}
                   alt={feature.title}
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
 
