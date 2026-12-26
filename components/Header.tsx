@@ -46,7 +46,7 @@ const Header = () => {
                 width={160}
                 height={68}
                 className="h-7 lg:h-9 w-auto object-contain rounded"
-                priority
+                loading="eager"
               />
             </a>
 
@@ -61,7 +61,7 @@ const Header = () => {
                 width={160}
                 height={68}
                 className="h-11 lg:h-14 w-auto object-contain"
-                priority
+                loading="eager"
               />
             </div>
           </div>

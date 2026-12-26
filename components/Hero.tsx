@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
+import heroPoster from "@/public/hero-poster.jpg";
 
 const Hero = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -53,13 +54,15 @@ const Hero = () => {
   }, []);
 
   return (
-    <section id="inicio" className="relative w-full h-screen min-h-160 overflow-hidden bg-black">
-      {/* Poster prioritario para LCP instantáneo y fallback si autoplay está bloqueado */}
+    <section id="inicio" className="relative w-full h-screen min-h-160 overflow-hidden bg-[#1a1d14]">
+      {/* Poster prioritario con blur inline para eliminar cualquier destello negro incluso en hard reload */}
       <Image
-        src="/hero-poster.jpg"
+        src={heroPoster}
         alt=""
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
+        placeholder="blur"
         sizes="100vw"
         aria-hidden="true"
         className="object-cover z-0"
@@ -73,7 +76,6 @@ const Hero = () => {
         muted
         playsInline
         preload="auto"
-        poster="/hero-poster.jpg"
         aria-hidden="true"
         className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500 ${
           isVideoReady ? "opacity-100" : "opacity-0"

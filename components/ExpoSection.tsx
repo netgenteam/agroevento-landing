@@ -343,7 +343,6 @@ const ExpoSection = () => {
               muted
               playsInline
               preload="metadata"
-              poster="/expo-2027-poster.jpg"
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 z-0 pointer-events-none"
             />
@@ -467,7 +466,6 @@ const ExpoSection = () => {
                   fill
                   sizes="(max-width: 768px) 100vw, 90vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-1000"
-                  priority
                 />
 
                 <a

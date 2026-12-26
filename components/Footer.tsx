@@ -21,7 +21,6 @@ const Footer = () => {
               width={180}
               height={54}
               className="h-12 w-auto object-contain rounded"
-              priority
             />
           </div>
           <p className="font-sans text-gray-400 text-sm mt-4 leading-relaxed">
